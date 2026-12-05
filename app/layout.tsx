@@ -1,9 +1,12 @@
 import type { Metadata } from 'next'
 import './globals.css'
+import CookieBanner from '@/components/CookieBanner'
 
 export const metadata: Metadata = {
-  title: 'VahanTag - Contact Vehicle Owner with Privacy',
-  description: 'Allow people to contact you in case of any issue with your parked vehicle. Privacy and Security at its Best.',
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://vehicletag.in'),
+  title: { default: 'VEHICLETAG — QR Vehicle Contact Sticker India', template: '%s | VEHICLETAG' },
+  description: 'Stick a VEHICLETAG QR on your vehicle. Anyone who needs you scans it and messages or calls you — your phone number is never printed on the sticker.',
+  openGraph: { title: 'VEHICLETAG — Anyone Can Reach You. Your Number Stays Private.', siteName: 'VEHICLETAG', type: 'website', locale: 'en_IN' },
 }
 
 export default function RootLayout({
@@ -12,8 +15,8 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang="en-IN">
+      <body>{children}<CookieBanner /></body>
     </html>
   )
 }

@@ -4,7 +4,7 @@ export default function RefundPage() {
   return (
     <PageLayout
       title="Refund Policy"
-      description="VahanTag Refund and Return Policy"
+      description="VEHICLETAG Refund and Return Policy"
     >
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="prose prose-lg max-w-none">
@@ -36,8 +36,7 @@ export default function RefundPage() {
           <section className="mb-8">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">3. Refund Methods</h2>
             <p className="text-gray-600 mb-4">
-              Refunds will be processed through the original payment method. For COD (Cash on
-              Delivery) orders, refunds will be processed via bank transfer or digital wallet.
+              Refunds will be processed through the original payment method.
             </p>
           </section>
 
@@ -69,7 +68,7 @@ export default function RefundPage() {
               For refund inquiries, please contact:
             </p>
             <p className="text-gray-600">
-              Email: support@vahantag.com<br />
+              Email: support@vehicletag.in<br />
               Phone: +91 9034 6644 87<br />
               Address: Gaur City, Noida UP 201301
             </p>

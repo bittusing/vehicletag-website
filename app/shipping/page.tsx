@@ -4,7 +4,7 @@ export default function ShippingPage() {
   return (
     <PageLayout
       title="Shipping Policy"
-      description="VahanTag Shipping and Delivery Information"
+      description="VEHICLETAG Shipping and Delivery Information"
     >
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="prose prose-lg max-w-none">
@@ -35,61 +35,46 @@ export default function ShippingPage() {
           <section className="mb-8">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">3. Shipping Partners</h2>
             <p className="text-gray-600 mb-4">
-              We partner with trusted courier services including:
+              We ship through trusted courier partners. Courier name and tracking details are added to your order once it is dispatched.
             </p>
-            <ul className="list-disc list-inside text-gray-600 space-y-2 ml-4">
-              <li>Blinkit (for Noida, Ghaziabad, Gurgaon)</li>
-              <li>Amazon Logistics</li>
-              <li>Blue Dart</li>
-              <li>DTDC</li>
-              <li>India Post</li>
-            </ul>
           </section>
 
           <section className="mb-8">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">4. Shipping Charges</h2>
             <p className="text-gray-600 mb-4">
-              Shipping charges vary based on location and order value:
+              Shipping charges:
             </p>
             <ul className="list-disc list-inside text-gray-600 space-y-2 ml-4">
-              <li><strong>Free Shipping:</strong> Orders above ₹499</li>
-              <li><strong>Standard Shipping:</strong> ₹50 for orders below ₹499</li>
-              <li><strong>Express Shipping:</strong> Available at additional cost</li>
+              <li><strong>Online orders:</strong> delivery is included in the price shown at checkout</li>
             </ul>
           </section>
 
           <section className="mb-8">
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">5. Cash on Delivery (COD)</h2>
+            
+          </section>
+
+          <section className="mb-8">
+            <h2 className="text-2xl font-bold text-gray-900 mb-4">5. Order Tracking</h2>
             <p className="text-gray-600 mb-4">
-              COD is available for orders up to ₹5,000. Additional COD charges may apply
-              as per the courier partner's policy.
+              Once your order is shipped, you can follow your order on the Track Order page using your order number and mobile number.
             </p>
           </section>
 
           <section className="mb-8">
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">6. Order Tracking</h2>
-            <p className="text-gray-600 mb-4">
-              Once your order is shipped, you will receive a tracking number via SMS and email.
-              You can track your order status on our website or through the courier partner's
-              website using the tracking number.
-            </p>
-          </section>
-
-          <section className="mb-8">
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">7. Instant Delivery</h2>
+            <h2 className="text-2xl font-bold text-gray-900 mb-4">6. Instant Delivery</h2>
             <p className="text-gray-600 mb-4">
               For instant delivery, you can download the eTag PDF version immediately after
-              purchase. This works offline and can be printed and used right away.
+              purchase. It can be printed and used right away.
             </p>
           </section>
 
           <section className="mb-8">
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">8. Contact</h2>
+            <h2 className="text-2xl font-bold text-gray-900 mb-4">7. Contact</h2>
             <p className="text-gray-600 mb-4">
               For shipping inquiries, please contact:
             </p>
             <p className="text-gray-600">
-              Email: support@vahantag.com<br />
+              Email: support@vehicletag.in<br />
               Phone: +91 9034 6644 87<br />
               Address: Gaur City, Noida UP 201301
             </p>

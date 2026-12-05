@@ -1,87 +1,21 @@
-# VahanTag - Static Website
+# VEHICLETAG — Website
 
-A modern, responsive static website built with Next.js, TypeScript, and Tailwind CSS. Similar to NGF132/Sampark, this website showcases vehicle parking tag services.
+Next.js 14 (static export) + Tailwind. Storefront, order tracking, partner application and **partner panel**.
 
-## Features
+## Pages
+`/` home · `/buy` checkout · `/order/track` · `/order/success` · `/demo` · `/instruction-how-to` · `/products/*` · `/partner` · `/distributor` ·
+`/partner/login` · `/partner/dashboard` · `/contact` · legal pages.
 
-- 🎨 Modern, responsive design
-- 📱 Mobile-first approach
-- ⚡ Static site generation with Next.js
-- 🎯 TypeScript for type safety
-- 💅 Tailwind CSS for styling
-- ♿ Accessible components
-- 🔒 Privacy-focused messaging
+## Configure
+Copy `.env.example` to `.env.local`:
+- `NEXT_PUBLIC_API_URL` — backend base, ending `/api/v1`
+- `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SUPPORT_EMAIL`, `NEXT_PUBLIC_SUPPORT_PHONE` (digits with country code)
 
-## Getting Started
+Brand/contact defaults live in `lib/site.ts`.
 
-### Prerequisites
-
-- Node.js 18+ installed
-- npm or yarn package manager
-
-### Installation
-
-1. Install dependencies:
-```bash
+## Run
+```
 npm install
+npm run dev      # http://localhost:3000
+npm run build    # static site in out/
 ```
-
-2. Run the development server:
-```bash
-npm run dev
-```
-
-3. Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-### Build for Production
-
-Build a static export:
-```bash
-npm run build
-```
-
-The static files will be generated in the `out` directory, ready to be deployed to any static hosting service.
-
-## Project Structure
-
-```
-vahantag/
-├── app/
-│   ├── globals.css      # Global styles
-│   ├── layout.tsx       # Root layout
-│   └── page.tsx         # Homepage
-├── components/
-│   ├── Header.tsx       # Navigation header
-│   ├── Footer.tsx       # Footer section
-│   ├── Hero.tsx         # Hero section
-│   ├── Features.tsx     # Features showcase
-│   ├── Products.tsx     # Product listings
-│   ├── Stats.tsx        # Statistics section
-│   ├── Testimonials.tsx # Customer testimonials
-│   ├── ContactSection.tsx # Contact information
-│   └── SpecialFeatures.tsx # Special features grid
-├── public/              # Static assets (images, etc.)
-└── ...config files
-```
-
-## Technologies Used
-
-- **Next.js 14** - React framework with static export
-- **TypeScript** - Type-safe JavaScript
-- **Tailwind CSS** - Utility-first CSS framework
-- **React 18** - UI library
-
-## Deployment
-
-This is a static website, so it can be deployed to:
-- Vercel (recommended for Next.js)
-- Netlify
-- GitHub Pages
-- Any static hosting service
-
-Simply run `npm run build` and upload the `out` directory to your hosting service.
-
-## License
-
-This project is created as a static website template.
-

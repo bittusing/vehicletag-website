@@ -4,7 +4,7 @@ export default function BusinessTermsPage() {
   return (
     <PageLayout
       title="Business Terms"
-      description="VahanTag Business Terms and Conditions"
+      description="VEHICLETAG Business Terms and Conditions"
     >
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="prose prose-lg max-w-none">
@@ -19,14 +19,12 @@ export default function BusinessTermsPage() {
           <section className="mb-8">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">2. Service Usage</h2>
             <p className="text-gray-600 mb-4">
-              Business accounts may use VahanTag services for:
+              Business accounts may use VEHICLETAG services for:
             </p>
             <ul className="list-disc list-inside text-gray-600 space-y-2 ml-4">
-              <li>Fleet management</li>
-              <li>Corporate parking management</li>
-              <li>Vehicle tracking and logs</li>
-              <li>Staff management features</li>
-              <li>Custom branding and CRM access</li>
+              <li>Bulk purchase and resale of VEHICLETAG tags</li>
+              <li>Referral partnerships and commission earnings</li>
+              <li>Partner panel access (tags, sales and wallet)</li>
             </ul>
           </section>
 
@@ -42,7 +40,7 @@ export default function BusinessTermsPage() {
           <section className="mb-8">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">4. Data Ownership</h2>
             <p className="text-gray-600 mb-4">
-              Business customers retain ownership of their data. VahanTag will not use business
+              Business customers retain ownership of their data. VEHICLETAG will not use business
               customer data for any purpose other than providing the agreed-upon services.
             </p>
           </section>
@@ -62,7 +60,7 @@ export default function BusinessTermsPage() {
               For business inquiries, please contact:
             </p>
             <p className="text-gray-600">
-              Email: business@vahantag.com<br />
+              Email: business@vehicletag.in<br />
               Phone: +91 9034 6644 87<br />
               Address: Gaur City, Noida UP 201301
             </p>

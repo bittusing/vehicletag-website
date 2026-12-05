@@ -4,14 +4,14 @@ export default function PrivacyPage() {
   return (
     <PageLayout
       title="Privacy Policy"
-      description="VahanTag Privacy Policy"
+      description="VEHICLETAG Privacy Policy"
     >
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="prose prose-lg max-w-none">
           <section className="mb-8">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">1. Information We Collect</h2>
             <p className="text-gray-600 mb-4">
-              At VahanTag, we are committed to protecting your privacy. We collect the following types
+              At VEHICLETAG, we are committed to protecting your privacy. We collect the following types
               of information:
             </p>
             <ul className="list-disc list-inside text-gray-600 space-y-2 ml-4">
@@ -29,7 +29,7 @@ export default function PrivacyPage() {
             </p>
             <ul className="list-disc list-inside text-gray-600 space-y-2 ml-4">
               <li>To provide and maintain our services</li>
-              <li>To enable masked communication between users</li>
+              <li>To let people who scan your tag message or call you</li>
               <li>To notify you about changes to our services</li>
               <li>To provide customer support</li>
               <li>To detect, prevent and address technical issues</li>
@@ -39,13 +39,13 @@ export default function PrivacyPage() {
           <section className="mb-8">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">3. Privacy Protection</h2>
             <p className="text-gray-600 mb-4">
-              Our core feature is privacy protection. When someone contacts you through VahanTag:
+              Our core feature is privacy protection. When someone contacts you through VEHICLETAG:
             </p>
             <ul className="list-disc list-inside text-gray-600 space-y-2 ml-4">
-              <li>Your real phone number is never shared</li>
-              <li>All calls are routed through masked numbers</li>
-              <li>SMS and WhatsApp messages are sent through our secure platform</li>
-              <li>You have full control over who can contact you</li>
+              <li>Your phone number is never printed on the sticker or displayed on the page</li>
+              <li>The person scanning sees only a masked vehicle number</li>
+              <li>Messages are delivered through our platform and you are alerted by SMS</li>
+              <li>Requests are rate-limited and abusive use can be blocked</li>
             </ul>
           </section>
 
@@ -76,7 +76,7 @@ export default function PrivacyPage() {
               <li>Request correction of inaccurate data</li>
               <li>Request deletion of your data</li>
               <li>Opt-out of certain communications</li>
-              <li>Disable your VahanTag account at any time</li>
+              <li>Ask us to deactivate your tag at any time</li>
             </ul>
           </section>
 
@@ -94,7 +94,7 @@ export default function PrivacyPage() {
               If you have any questions about this Privacy Policy, please contact us:
             </p>
             <p className="text-gray-600">
-              Email: contact@vahantag.com<br />
+              Email: contact@vehicletag.in<br />
               Phone: +91 9034 6644 87<br />
               Address: Gaur City, Noida UP 201301
             </p>

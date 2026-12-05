@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /partner/dashboard
+Disallow: /order/success
+
+Sitemap: https://vehicletag.in/sitemap.xml
