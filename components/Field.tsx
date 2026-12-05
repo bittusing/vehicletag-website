@@ -2,12 +2,12 @@ import { InputHTMLAttributes, SelectHTMLAttributes } from 'react'
 
 const base = 'w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-200'
 
-export function Field({ label, hint, ...p }: InputHTMLAttributes<HTMLInputElement> & { label: string; hint?: string }) {
+export function Field({ label, hint, error, ...p }: InputHTMLAttributes<HTMLInputElement> & { label: string; hint?: string; error?: string }) {
   return (
     <label className="block">
-      <span className="mb-1 block text-sm font-semibold text-slate-700">{label}</span>
-      <input {...p} className={base} />
-      {hint && <span className="mt-1 block text-xs text-slate-500">{hint}</span>}
+      <span className="mb-1 block text-sm font-semibold text-slate-700">{label}{p.required && <span className="text-red-500"> *</span>}</span>
+      <input {...p} className={`${base} ${error ? '!border-red-400' : ''}`} />
+      {error ? <span className="mt-1 block text-xs text-red-600">{error}</span> : hint && <span className="mt-1 block text-xs text-slate-500">{hint}</span>}
     </label>
   )
 }

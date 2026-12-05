@@ -15,7 +15,10 @@ export default function TrackPage() {
   const [busy, setBusy] = useState(false)
 
   async function go(e: React.FormEvent) {
-    e.preventDefault(); setErr(''); setOrder(null); setBusy(true)
+    e.preventDefault(); setErr(''); setOrder(null)
+    if (!orderNumber.trim()) return setErr('Enter your order number')
+    if (!/^[6-9]\d{9}$/.test(phone)) return setErr('Enter the valid 10-digit mobile number used for the order')
+    setBusy(true)
     try { setOrder(await api<PublicOrder>(`/shop/orders/track?orderNumber=${encodeURIComponent(orderNumber.trim())}&phone=${encodeURIComponent(phone)}`)) }
     catch (e: any) { setErr(e.message) } finally { setBusy(false) }
   }
@@ -23,9 +26,9 @@ export default function TrackPage() {
   return (
     <PageLayout title="Track your order" description="Enter your order number and the mobile number used while ordering.">
       <div className="mx-auto max-w-lg px-4">
-        <form onSubmit={go} className="space-y-4 rounded-2xl border border-slate-200 p-6">
+        <form onSubmit={go} noValidate className="space-y-4 rounded-2xl border border-slate-200 p-6">
           <Field label="Order number" required value={orderNumber} onChange={(e) => setOrderNumber(e.target.value.toUpperCase())} placeholder="VT2612…" />
-          <Field label="Mobile number" required value={phone} onChange={(e) => setPhone(e.target.value)} inputMode="tel" />
+          <Field label="Mobile number" required value={phone} onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))} inputMode="numeric" maxLength={10} placeholder="10-digit mobile number" />
           <button className="btn-accent w-full" disabled={busy}>{busy ? 'Checking…' : 'Track'}</button>
         </form>
         {err && <div className="mt-4"><Alert>{err}</Alert></div>}

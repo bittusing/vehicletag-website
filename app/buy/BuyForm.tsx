@@ -5,10 +5,13 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { api, ApiError, CreateOrderResponse, inr, ProductsResponse, PublicOrder } from '@/lib/api'
 import { loadRazorpay } from '@/lib/useRazorpay'
 import { Alert, Field, SelectField } from '@/components/Field'
+import Dropdown from '@/components/Dropdown'
+import { STATES, citiesOf } from '@/lib/india'
+import { Errors, firstError, isEmail, isPhone, isPincode, isVehicleNo } from '@/lib/validate'
 import { SITE, waLink } from '@/lib/site'
 
 const FALLBACK: ProductsResponse = {
-  currency: 'INR', paymentEnabled: true,
+  currency: 'INR', paymentEnabled: false,
   products: [
     { type: 'physical', name: 'Physical Tag', price: SITE.prices.physical, shipping: 0 },
     { type: 'digital', name: 'Digital E-Tag', price: SITE.prices.digital, shipping: 0 },
@@ -25,8 +28,10 @@ export default function BuyForm() {
   const [f, setF] = useState({ name: '', phone: '', email: '', vehicleNumber: '', vehicleType: ['car', 'bike', 'scooter', 'auto', 'truck', 'other'].includes(sp.get('vehicle') || '') ? (sp.get('vehicle') as string) : 'car', address: '', city: '', state: '', pincode: '' })
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState('')
+  const [errors, setErrors] = useState<Errors>({})
+  const [loaded, setLoaded] = useState(false)
 
-  useEffect(() => { api<ProductsResponse>('/shop/products').then(setCatalog).catch(() => {}) }, [])
+  useEffect(() => { api<ProductsResponse>('/shop/products').then(setCatalog).catch(() => {}).finally(() => setLoaded(true)) }, [])
 
   useEffect(() => {
     if (!ref || ref.length < 4) { setRefInfo(''); return }
@@ -42,9 +47,30 @@ export default function BuyForm() {
   const total = product.price + product.shipping
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setF({ ...f, [k]: e.target.value })
 
+  const digits = (k: 'phone' | 'pincode', n: number) => (e: React.ChangeEvent<HTMLInputElement>) => setF({ ...f, [k]: e.target.value.replace(/\D/g, '').slice(0, n) })
+
+  function validate(): Errors {
+    const x: Errors = {}
+    if (f.name.trim().length < 2) x.name = 'Enter your full name'
+    if (!isPhone(f.phone)) x.phone = 'Enter a valid 10-digit mobile number (starts with 6–9)'
+    if (f.email && !isEmail(f.email)) x.email = 'Enter a valid email address'
+    if (!isVehicleNo(f.vehicleNumber)) x.vehicleNumber = 'Enter a valid vehicle number, e.g. MH12 AB 1234'
+    if (productType === 'physical') {
+      if (f.address.trim().length < 5) x.address = 'Enter your full delivery address'
+      if (!f.state) x.state = 'Select a state'
+      if (!f.city) x.city = 'Select a city'
+      if (!isPincode(f.pincode)) x.pincode = 'Enter a valid 6-digit pincode'
+    }
+    return x
+  }
+
   async function submit(e: React.FormEvent) {
     e.preventDefault()
     setErr('')
+    const v = validate()
+    setErrors(v)
+    if (Object.keys(v).length) { setErr(firstError(v)); setTimeout(() => document.querySelector('form .text-red-600')?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 50); return }
+    if (!catalog.paymentEnabled) { setErr('Online payment is not live yet, so the order cannot be placed right now.'); return }
     setBusy(true)
     try {
       const order = await api<CreateOrderResponse>('/shop/orders', {
@@ -62,12 +88,6 @@ export default function BuyForm() {
       const finish = async (p: { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string }) => {
         await api<PublicOrder>('/shop/orders/verify', { method: 'POST', body: { orderNumber: order.orderNumber, ...p } })
         router.push(`/order/success?o=${order.orderNumber}`)
-      }
-
-      if (order.gateway.provider === 'mock') {
-        // local development only
-        await finish({ razorpay_order_id: order.gateway.gatewayOrderId, razorpay_payment_id: `pay_mock_${Date.now()}`, razorpay_signature: 'mock' })
-        return
       }
 
       if (!(await loadRazorpay())) throw new ApiError('Could not load the payment window. Check your connection.', 0)
@@ -93,7 +113,7 @@ export default function BuyForm() {
 
   return (
     <div className="mx-auto grid max-w-6xl gap-8 px-4 lg:grid-cols-[1fr_380px]">
-      <form onSubmit={submit} className="space-y-6">
+      <form onSubmit={submit} noValidate className="space-y-6">
         <section className="rounded-2xl border border-slate-200 p-6">
           <h2 className="text-lg font-bold text-primary-900">1. Choose your tag</h2>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -110,11 +130,11 @@ export default function BuyForm() {
         <section className="rounded-2xl border border-slate-200 p-6">
           <h2 className="text-lg font-bold text-primary-900">2. Your details</h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
-            <Field label="Full name" required value={f.name} onChange={set('name')} autoComplete="name" />
-            <Field label="Mobile number" required value={f.phone} onChange={set('phone')} inputMode="tel" autoComplete="tel" placeholder="10-digit number" hint="Alerts go here. It is never shown to anyone who scans." />
-            <Field label="Email (optional)" type="email" value={f.email} onChange={set('email')} autoComplete="email" />
+            <Field label="Full name" required value={f.name} onChange={set('name')} autoComplete="name" error={errors.name} />
+            <Field label="Mobile number" required value={f.phone} onChange={digits('phone', 10)} inputMode="numeric" maxLength={10} autoComplete="tel-national" placeholder="10-digit mobile number" error={errors.phone} hint="Alerts go here. Not printed on the sticker." />
+            <Field label="Email (optional)" type="email" value={f.email} onChange={set('email')} autoComplete="email" error={errors.email} />
             <div className="grid grid-cols-[1fr_130px] gap-3">
-              <Field label="Vehicle number" required value={f.vehicleNumber} onChange={(e) => setF({ ...f, vehicleNumber: e.target.value.toUpperCase() })} placeholder="MH12 AB 1234" />
+              <Field label="Vehicle number" required value={f.vehicleNumber} onChange={(e) => setF({ ...f, vehicleNumber: e.target.value.toUpperCase() })} placeholder="MH12 AB 1234" error={errors.vehicleNumber} />
               <SelectField label="Type" value={f.vehicleType} onChange={set('vehicleType')}>
                 {['car', 'bike', 'scooter', 'auto', 'truck', 'other'].map((t) => <option key={t} value={t}>{t[0].toUpperCase() + t.slice(1)}</option>)}
               </SelectField>
@@ -126,10 +146,10 @@ export default function BuyForm() {
           <section className="rounded-2xl border border-slate-200 p-6">
             <h2 className="text-lg font-bold text-primary-900">3. Delivery address</h2>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
-              <div className="sm:col-span-2"><Field label="Address" required value={f.address} onChange={set('address')} autoComplete="street-address" /></div>
-              <Field label="City" required value={f.city} onChange={set('city')} />
-              <Field label="State" required value={f.state} onChange={set('state')} />
-              <Field label="Pincode" required value={f.pincode} onChange={set('pincode')} inputMode="numeric" maxLength={6} pattern="\d{6}" />
+              <div className="sm:col-span-2"><Field label="Address" required value={f.address} onChange={set('address')} autoComplete="street-address" placeholder="House / flat, street, locality" error={errors.address} /></div>
+              <Dropdown label="State" required value={f.state} options={STATES} onChange={(v) => setF({ ...f, state: v, city: '' })} placeholder="Select state" error={errors.state} />
+              <Dropdown label="City" required value={f.city} options={citiesOf(f.state)} onChange={(v) => setF({ ...f, city: v })} disabled={!f.state} placeholder={f.state ? 'Select city' : 'Select a state first'} error={errors.city} />
+              <Field label="Pincode" required value={f.pincode} onChange={digits('pincode', 6)} inputMode="numeric" maxLength={6} placeholder="6-digit pincode" error={errors.pincode} />
             </div>
           </section>
         )}
@@ -141,7 +161,7 @@ export default function BuyForm() {
         </section>
 
         {err && <Alert>{err}</Alert>}
-        {!catalog.paymentEnabled && <Alert kind="info">Online payment is being set up. <a className="underline" href={waLink('I want to order VEHICLETAG')} target="_blank" rel="noreferrer">Order on WhatsApp</a> meanwhile.</Alert>}
+        {loaded && !catalog.paymentEnabled && <Alert kind="info">Online payment is not live yet, so orders cannot be placed here right now. <a className="underline" href={waLink('I want to order VEHICLETAG')} target="_blank" rel="noreferrer">Order on WhatsApp</a> meanwhile.</Alert>}
       </form>
 
       <aside className="h-fit rounded-2xl bg-primary-900 p-6 text-white lg:sticky lg:top-24">
@@ -151,8 +171,8 @@ export default function BuyForm() {
           <div className="flex justify-between"><dt>Delivery</dt><dd>{product.shipping ? inr(product.shipping) : 'Free'}</dd></div>
           <div className="mt-3 flex justify-between border-t border-white/20 pt-3 text-lg font-extrabold"><dt>Total</dt><dd>{inr(total)}</dd></div>
         </dl>
-        <button onClick={(e) => (e.currentTarget.closest('aside')?.previousElementSibling as HTMLFormElement)?.requestSubmit()} disabled={busy} className="btn-accent mt-6 w-full disabled:opacity-60">
-          {busy ? 'Processing…' : `Pay ${inr(total)} securely`}
+        <button onClick={(e) => (e.currentTarget.closest('aside')?.previousElementSibling as HTMLFormElement)?.requestSubmit()} disabled={busy || !catalog.paymentEnabled} className="btn-accent mt-6 w-full disabled:opacity-60">
+          {busy ? 'Processing…' : catalog.paymentEnabled ? `Pay ${inr(total)} securely` : 'Payment not live yet'}
         </button>
         <ul className="mt-5 space-y-1 text-xs text-primary-200">
           <li>🔒 Secure payment via Razorpay (UPI, cards, netbanking)</li>

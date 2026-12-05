@@ -15,7 +15,7 @@ export default function ContactPage() {
               <p><b>Email</b><br /><a className="text-primary-600 hover:underline" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
               <p><b>Phone</b><br /><a className="text-primary-600 hover:underline" href={`tel:+${SITE.phone}`}>{SITE.phoneDisplay}</a></p>
               <p><b>WhatsApp</b><br /><a className="text-primary-600 hover:underline" href={waLink()} target="_blank" rel="noreferrer">Chat with us</a></p>
-              <p><b>Address</b><br />Gaur City, Noida UP 201301</p>
+              <p><b>Address</b><br />Registered address: to be added</p>
             </div>
           </div>
           <div className="rounded-2xl border border-slate-200 p-6">

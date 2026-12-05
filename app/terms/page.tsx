@@ -74,9 +74,9 @@ export default function TermsPage() {
               If you have any questions about these Terms of Use, please contact us at:
             </p>
             <p className="text-gray-600">
-              Email: contact@vehicletag.in<br />
+              Email: demo@gmail.com<br />
               Phone: +91 9034 6644 87<br />
-              Address: Gaur City, Noida UP 201301
+              Address: Registered address: to be added
             </p>
           </section>
         </div>

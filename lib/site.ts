@@ -3,9 +3,9 @@ export const SITE = {
   name: 'VEHICLETAG',
   url: process.env.NEXT_PUBLIC_SITE_URL || 'https://vehicletag.in',
   tagline: 'Anyone can reach you. Your number stays private.',
-  email: process.env.NEXT_PUBLIC_SUPPORT_EMAIL || 'support@vehicletag.in',
-  phone: process.env.NEXT_PUBLIC_SUPPORT_PHONE || '919034664487', // digits only, with country code
-  phoneDisplay: process.env.NEXT_PUBLIC_SUPPORT_PHONE_DISPLAY || '+91 90346 64487',
+  email: process.env.NEXT_PUBLIC_SUPPORT_EMAIL || 'demo@gmail.com',
+  phone: process.env.NEXT_PUBLIC_SUPPORT_PHONE || '919315857918', // digits only, with country code
+  phoneDisplay: process.env.NEXT_PUBLIC_SUPPORT_PHONE_DISPLAY || '+91 93158 57918',
   appUrl: process.env.NEXT_PUBLIC_APP_URL || 'https://app.vehicletag.in',
   prices: { physical: 499, digital: 299 },
 }
