@@ -81,6 +81,18 @@ export default function Guide() {
             <h4 className="mb-2 mt-8 font-bold text-primary-900">Digital E-Tag</h4>
             <p className="text-sm text-slate-600">Print the downloaded sticker on adhesive sticker paper (laminate it if you can) at a print shop, and stick it as above. Print it large enough that the QR scans easily.</p>
             <h4 className="mb-2 mt-8 font-bold text-primary-900">Where to stick</h4>
+            <div className="mb-5 grid gap-4 sm:grid-cols-2">
+              <figure className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/images/install-front.jpg" alt="VEHICLETAG sticker on the front windshield, passenger side bottom corner" className="w-full" loading="lazy" />
+                <figcaption className="p-3 text-sm text-slate-700"><b>✅ Front windshield:</b> passenger side, bottom-left corner. Visible from outside, does not block the driver.</figcaption>
+              </figure>
+              <figure className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/images/install-rear.jpg" alt="VEHICLETAG sticker on a corner of the rear windshield" className="w-full" loading="lazy" />
+                <figcaption className="p-3 text-sm text-slate-700"><b>✅ Rear windshield:</b> any corner that does not block the view. Great for parking situations.</figcaption>
+              </figure>
+            </div>
             <ul className="space-y-2 text-sm text-slate-700">
               <li>✅ <b>Front windshield:</b> passenger side, bottom corner — visible from outside without blocking the driver.</li>
               <li>✅ <b>Rear windshield:</b> any corner that does not block the view — great for parking situations.</li>

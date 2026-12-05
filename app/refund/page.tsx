@@ -68,7 +68,7 @@ export default function RefundPage() {
               For refund inquiries, please contact:
             </p>
             <p className="text-gray-600">
-              Email: demo@gmail.com<br />
+              Email: Info@digivist.in<br />
               Phone: +91 9034 6644 87<br />
               Address: Registered address: to be added
             </p>
